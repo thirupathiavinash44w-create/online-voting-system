@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Voting System for Students</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- ✅ Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Online Voting System for Students</h2>
+
+    <!-- Voting Section -->
+    <div id="votingSection">
+      <form id="voteForm">
+        <label for="voterName">Voter Name:</label>
+        <input type="text" id="voterName" placeholder="Enter your name" required>
+
+        <label for="voterUSN">Roll Number / USN:</label>
+        <input type="text" id="voterUSN" placeholder="Enter your Roll Number / USN" required>
+
+        <h3>Select your candidate:</h3>
+        <div id="candidatesList" class="candidates">
+          <label><input type="radio" name="candidate" value="Alice"> Alice</label>
+          <label><input type="radio" name="candidate" value="Bob"> Bob</label>
+          <label><input type="radio" name="candidate" value="Charlie"> Charlie</label>
+        </div>
+
+        <button type="submit">Vote</button>
+      </form>
+    </div>
+
+    <h3>Vote Summary:</h3>
+    <p id="totalVotes" style="font-weight:bold; text-align:center;">Total Votes: 0</p>
+
+    <!-- Admin Login Section -->
+    <div id="adminLogin">
+      <h3>Admin Login</h3>
+      <input type="password" id="adminPass" placeholder="Enter Admin Password">
+      <button id="loginBtn">Login</button>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" style="display: none;">
+      <h3>Admin Panel</h3>
+      <div class="admin-controls">
+
+        <h4>Modify Candidate Names</h4>
+        <input type="text" id="cand1" placeholder="Candidate 1 Name">
+        <input type="text" id="cand2" placeholder="Candidate 2 Name">
+        <input type="text" id="cand3" placeholder="Candidate 3 Name">
+        <button id="updateNames">Update Names</button>
+
+        <h4>Manage Data</h4>
+        <button id="clearVotes">Clear All Votes</button>
+        <button id="showWinner">Show Final Winner</button>
+        <p id="winnerDisplay" style="font-weight:bold; text-align:center;"></p>
+
+        <!-- Live Vote Table -->
+        <h4>Live Vote Counts</h4>
+        <table id="resultsTable" style="width:100%; border-collapse:collapse; text-align:center;">
+          <thead>
+            <tr><th>Candidate</th><th>Votes</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <!-- ✅ Chart Section -->
+        <canvas id="voteChart" style="margin-top:20px; width:100%; height:300px;"></canvas>
+
+        <h4>Voter Details:</h4>
+        <ul id="voterDetailsList"></ul>
+        <button id="downloadVoters">Download Voter List (CSV)</button>
+
+        <button id="logout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
